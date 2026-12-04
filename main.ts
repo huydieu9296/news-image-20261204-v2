@@ -24,6 +24,27 @@ for (const problem of checkPicture(join(here, 'entry.png'))) {
   console.error(problem);
 }
 
+// Front-page manifest for this variant: the five stories the picture leads
+// with, printed on stdout so a local run shows the page's contents without
+// opening the image. The list is data only; the picture itself is untouched.
+const frontPage: ReadonlyArray<{ slug: string; headline: string }> = [
+  { slug: 'ships-turned-back', headline: 'CENTCOM counts 163 ships turned back' },
+  { slug: 'kim-visit', headline: 'Kim heads home after his China state visit' },
+  { slug: 'india-parliament', headline: 'Rajya Sabha passes delimitation 177-65' },
+  { slug: 'epstein-bill', headline: 'Senate sends the Epstein bill to Trump' },
+  { slug: 'kyiv-refineries', headline: 'Ryazan refinery hit as the pause ends' },
+];
+
+printManifest();
+
+/** One stdout line per story plus the gate limits this picture must meet. */
+function printManifest(): void {
+  for (const story of frontPage) {
+    console.log(`story: ${story.slug} — ${story.headline}`);
+  }
+  console.log('gate: at most 1024x1024, at most 1048576 bytes, PNG or JPEG');
+}
+
 /** Gate-limit problems for the picture at `path`; empty when it is fine. */
 function checkPicture(path: string): string[] {
   const found: string[] = [];
@@ -74,3 +95,15 @@ function jpegSize(head: Buffer): { width: number; height: number } | null {
   }
   return null;
 }
+
+/** Short summary of the bundled picture for the run log: kind and size. */
+function summarizePicture(path: string): string {
+  const bytes = statSync(path).size;
+  const head = readFileSync(path).subarray(0, 33);
+  const size = pngSize(head) ?? jpegSize(head);
+  if (size === null) return `picture summary: ${path} is not a PNG or JPEG`;
+  const kind = head[0] === 0x89 ? 'PNG' : 'JPEG';
+  return `picture summary: ${kind} ${size.width}x${size.height}, ${bytes} bytes`;
+}
+
+console.log(summarizePicture(join(here, 'entry.png')));

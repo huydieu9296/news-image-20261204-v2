@@ -43,6 +43,28 @@ Run it locally:
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
+## How it works
+
+The picture is painted once, from the day's verified stories: the lead image
+and the four smaller panels are laid out as a broadsheet front page, then
+exported as a single 1024×1024 PNG. Nothing in the picture is generated at
+run time — `main.ts` only copies the finished file and checks it against the
+gate limits, so the output is the same on every machine.
+
+This variant leads with the CENTCOM figure — 163 ships turned back — because
+a single hard number anchors a front page better than a claim. The other
+four stories (Kim's train home, the Indian delimitation vote, the Epstein
+bill, the Ryazan refinery strike) fill the page, and the ticker strip
+carries the Brent quote and the California storm.
+
+## Sources
+
+Each story was checked against at least one wire or liveblog on the morning
+of 4 December 2026 (VN): the 163-vessel figure against CENTCOM and Al
+Jazeera's liveblog; the Hormuz claims against Gulf News; the Ryazan strike
+against Euromaidan; the NATO drone debate against Euronews; the Epstein
+bill's ten-day clock against CNN. Brent is the morning quote, about $92.94.
+
 ## License
 
 MIT — see `LICENSE`.
